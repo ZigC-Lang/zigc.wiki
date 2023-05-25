@@ -1,4 +1,6 @@
-# Life-long search for 'the' language
+# How ZigC project started?
+  
+## Life-long search for 'the' language
   
 Nomota(1970). After a tragic fall, I became quadriplegic paralyzed. Here I lie in a rehabilitation hospital bed with just a single finger touching my iPhone, contemplating desperately about how I could bring the most value, even beyond my lifetime. I did everything I could do to ensure my company would endure long after I'm gone. Fortunately, my company is in trustworthy hands now, so I have no worries.
   
