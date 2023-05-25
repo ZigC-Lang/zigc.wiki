@@ -77,7 +77,7 @@ For a C programmer, many of the following examples look somewhat strange. But an
 import std; // python style import, @import() is also allowed
 from std.testing import expect;
 
-void main() { // return type comes first
+void main() { // return type comes first, no public, it's default
     std.c.printf("Hello, %s %d\n", "world", 42); // variadic args, only for print()s in the standard library
 }
 
