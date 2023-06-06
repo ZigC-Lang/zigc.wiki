@@ -2,7 +2,7 @@ How ZigC project started.md
 
 # Life-long search for 'the' language
   
-Nomota (hiongun@gmail,1970). 
+Nomota (hiongun@gmail). 
 
 After a tragic fall, I became quadriplegic paralyzed. Here I lie in a rehabilitation hospital bed with just a single finger touching my iPhone, contemplating desperately about how I could bring the most value, even beyond my lifetime. I did everything I could do to ensure my company would endure long after I'm gone. Fortunately, my company is in trustworthy hands now, so I have no worries.
   
@@ -113,6 +113,7 @@ Here's how we can correct Zig's flaws peacefully.
 A better set of terminology is like this. Take less number of words and give patterns to analogy.
 
 | New concepts | Preferables | What it means | Zig's words |
+| --- | --- | --- |
 | `int? x` | nullable | a type that can be null | optional |
 | `int! x` | errorable | a type that can be an error | error union |
 | `int[*] x` | indexable pointer | a pointer that can be indexed | many-item pointer |
@@ -122,6 +123,7 @@ Similar pattern and self-evident wording reduce brain stresses.
 Errorables and nullables are completely similar and we can treat them that way.
   
 | ZigC way | Explanation | Zig way |
+| --- | --- | --- |
 | `int x = b?;` | nullable, de-nulling assignment | `int x = b?;` unwrapping |
 | `int x = b!; | errorable, de-erroring assignment | `int x = try b;` |
 | `b?; // b catch(null) unreachable;` | shorthand | shorthand | `b?; // b orelse unreachable;` |
