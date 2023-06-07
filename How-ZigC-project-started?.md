@@ -79,6 +79,8 @@ const allocator = std.heap.c_allocator; // name inconsistent
   
 I understand why each allocator is syntaxed that way, but ... you have to go one step further, unifying upto simpler API. You smart guys, you can do better!
  
+There need following rearrangements:
+  
 * things are not properly layered and grouped. 
 * all data collections could be grouped in a proper namespace
 * similar things could be grouped (fifo, packed_int_array, hash, hash_map, array_hash_map)?
@@ -126,10 +128,10 @@ Errorables and nullables are completely similar and we can treat them that way.
 | --- | --- | --- |
 | `int x = b?;` | nullable, de-nulling assignment | `int x = b?;` unwrapping |
 | `int x = b!; | errorable, de-erroring assignment | `int x = try b;` |
-| `b?; // b catch(null) unreachable;` | shorthand | shorthand | `b?; // b orelse unreachable;` |
+| `b?; // b catch(null) unreachable;` | shorthand | `b?; // b orelse unreachable;` |
 | `b!; // b catch(err) return err;` | shorthand | `try b; // b catch(err) return err;` |
-| `if (nullable 'nonnull) { } catch(null) { }` | nonnull test and quote nonnull |  `if (nullable) |nonnull| { } else { }` // capture |
-| ` if (errorable 'nonerror) { } catch(err) { }` | nonerror test and quote nonerror | `if (errorable) |nonerror| { } catch(err) { }` // capture |
+| `if (nullable 'nonnull) { } catch(null) { }` | nonnull test and quote nonnull |  `if (nullable) \|nonnull\| { } else { }` // capture |
+| ` if (errorable 'nonerror) { } catch(err) { }` | nonerror test and quote nonerror | `if (errorable) \|nonerror\| { } catch(err) { }` // capture |
   
 Here Zig introduced unnecessary words "unwrapping, orelse, ||capture", whilest ZigC uses self-evident words "de-nulling, de-erroring, 'quote".
   
