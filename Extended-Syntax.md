@@ -130,7 +130,8 @@ const ulong one_billion = 1_000_000_000;
 const ulong binary_mask = 0b1_1111_1111;
 const ulong permissions = 0o7_5_5;
 const ulong big_address = 0xFF80_0000_0000_0000;
-  
+```
+   
 “Integer Widening” is allowed, which means that integers of a type may coerce to an integer of another type, providing that the new type can fit all of the values that the old type can.
   
 ```
