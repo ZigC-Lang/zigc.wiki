@@ -200,7 +200,7 @@ const f64 nanosecond = 0.000_000_001;
 const f64 more_hex = 0x1234_5678.9ABC_CDEFp-10;
 ```
   
-Integers and floats may be converted using the built-in functions `@intToFloat()` and `@floatToInt()`. `@intToFloat()` is always safe, whereas `@floatToInt()` is detectable illegal behaviour if the float value cannot fit in the integer destination type.
+Integers and floats may be converted using the built-in functions `@intToFloat()` and `@floatToInt()`. `@intToFloat()` is always safe, whereas `@floatToInt()` is detectable illegal behaviour if the `float` value cannot fit in the integer destination type.
   
 ```
 test "int-float conversion" {
@@ -211,12 +211,12 @@ test "int-float conversion" {
 }
 ```
   
-## Labelled Blocks 
+## Labeled Blocks 
   
 Blocks in ZigC are expressions and can be given labels, which are used to yield values. Here, we are using a label called `blk:`. Blocks yield values, meaning that they can be used in place of a value. The value of an empty block `{}` is a value of the type `void`.
   
 ```
-test "labelled blocks" {
+test "labeled blocks" {
     const count = blk: {
         u32 sum = 0;
         for (u32 i = 0; i < 10; i += 1) sum += i;
@@ -237,7 +237,7 @@ blk: {
 }
 ```
    
-## Labelled Loops
+## Labeled Loops
   
 Loops can be given labels, allowing you to break and `continue` to outer loops.
   
@@ -287,7 +287,7 @@ test "if nullable payload quote" {
     }
 
     var i32? b = 5; // nullable
-    if (b '*value) { // non-null test of nullable b, quoted pointer value is guaranteed to be non-null
+    if (b '*value) { // non-null test of nullable b, quoted pointer value is non-null
         *value += 1;
     }
     expect(b? == 6)!;
@@ -295,7 +295,7 @@ test "if nullable payload quote" {
 
 test "nullable-if-quote" {
     usize? maybe_num = 10; // nullable type
-    if (maybe_num 'n) { // non-null test of nullable maybe_num, quoted n is guarateed to be non-null
+    if (maybe_num 'n) { // non-null test of nullable maybe_num, quoted n is  non-null
         expect(@TypeOf(n) == usize)!;
         expect(n == 10)!;
     } catch(null) {
@@ -305,7 +305,7 @@ test "nullable-if-quote" {
 
 est "errorable if quote" {
     u32!error{UnknownEntity} ent_num = 5; // errorable type
-    if (ent_num 'entity) { // non-error test of errorable ent_num, quoted entity is guaranteed to be non-error
+    if (ent_num 'entity) { // non-error test of errorable ent_num, quoted entity is non-error
         expect(@TypeOf(entity) == u32)!;
         expect(entity == 5)!;
     } catch(err) {
@@ -318,7 +318,7 @@ est "errorable if quote" {
   
 ### Quotation in switch case
   
-Enum unions are unions which use an enum to detect which field is active. Here we make use of payload quotation, to switch on the enum type of a union while also quoting the value it contains. Here we use a pointer quote; quoted values are immutable, but with the `'*value` syntax we can quote a pointer to the values instead of the values themselves. This allows us to use dereferencing to mutate the original value.
+Enum unions are unions which use an enum to detect which field is active. Here we make use of payload quotation, to switch on the enum type of a union while also quoting the value it contains. Here we use a pointer quote; quoted values are immutable, but with quoted pointer `'*value` syntax we can quote a pointer to the values instead of the values themselves. This allows us to use dereferencing to mutate the original value.
   
 ```
 union(enum) Tagged {
@@ -385,7 +385,7 @@ test "for null quote" {
 }
 
 test "for nullable" {
-    for (u32? i = 10; i 'num; i? -= 1) { // non-null test of nullable i, quoted num is guarateed to be non-null, decrease withe denulled i
+    for (u32? i = 10; i 'num; i? -= 1) { // non-null test of nullable i, quoted num is non-null, decrease with the denulled i
         expect(@TypeOf(num) == u32)!;
         if (num == 1) {
             i = null;
@@ -458,7 +458,7 @@ void! dump(anytype args) {
   
 ## Anonymous structs as tuples
   
-Anonymous structs without field names may be created, and are referred to as tuples. These have many of the properties that arrays do; tuples can be iterated over, indexed, can be used with the concatenation(+) and multiplication(*) operators, and have a `.len` field. Internally, these have numbered field names starting at "0", which may be accessed with the special syntax ".0".
+Anonymous structs without field names may be created, and are referred to as tuples. These have many of the properties that arrays do; tuples can be iterated over, indexed, can be used with the concatenation(+) and multiplication(*) operators, and have a `.len` field. Internally, these have numbered field names starting at `0`, which may be accessed with the special syntax `.0`.
   
 An inline loop must be used to iterate over the tuple here, as the type of each tuple field may differ.
   
@@ -496,9 +496,9 @@ test "inline for" {
 ```
   
 
-## Labelled comptime block
+## Labeled comptime block
   
-Comptime block may be labelled, and `break` yields to the labelled block.
+Comptime block may be labeled, and `break` yields to the labelled block.
   
 ```
 u16 fibonacci(u16 n) {
@@ -506,7 +506,7 @@ u16 fibonacci(u16 n) {
     return fibonacci(n - 1) + fibonacci(n - 2);
 }
 
-test "comptime labelled block" {
+test "comptime labeled block" {
     u16 y = comptime blk: {
         break :blk fibonacci(10);
     };
@@ -621,7 +621,7 @@ test "array multiplication *" {
   
 ## Tuples
   
-Anonymous structs without field names may be created, and are referred to as tuples. These have many of the properties that arrays do; tuples can be iterated over, indexed, can be used with the concatenation(+) and multiplication(*) operators, and have a `.len` field. Internally, these have numbered field names starting at "0", which may be accessed with the special syntax `.0`
+Anonymous structs without field names may be created, and are referred to as tuples. These have many of the properties that arrays do; tuples can be iterated over, indexed, can be used with the concatenation(+) and multiplication(*) operators, and have a `.len` field. Internally, these have numbered field names starting at `0`, which may be accessed with the special syntax `.0`
   
 An inline loop must be used to iterate over the tuple here, as the type of each tuple field may differ.
   
@@ -646,7 +646,7 @@ test "tuple" {
   
 ## SIMD Vector
   
-ZigC provides vector types for SIMD(Single Instruction Multiple Data). These are not to be conflated with vectors in a mathematical sense, or vectors like C++’s std::vector (That's ArrayList). Vectors may be created using the `@Type()` built-in we used earlier, and `std.meta.Vector` provides a shorthand for this.
+ZigC provides vector types for SIMD(Single Instruction Multiple Data). These are not to be conflated with vectors in a mathematical sense, or vectors like C++’s `std::vector` (That's `ArrayList` in ZigC). Vectors may be created using the `@Type()` built-in we used earlier, and `std.meta.Vector` provides a shorthand for this.
   
 Vectors can only have child types of booleans, integers, floats and pointers.
   
