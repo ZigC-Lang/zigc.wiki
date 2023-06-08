@@ -55,7 +55,7 @@ int y = if (a > 3) 3 else 5; // same as C's "int y = (a > 3)? 3: 5;"
   
 Value assignment has the following syntax: `(const|var) [type] identifier = value;`.
 
-* `const` indicates that identifier is a constant that stores a read-only value. `var` is for mutable variable. `var` can be omitted if type is explicitly given. 
+* `const` indicates that identifier is a constant that stores a read-only value. `var` is for mutable variable. `var` can be omitted if type is explicitly given.
 * `type` is a type annotation for identifier, and may be omitted if the data type of value can be determined clearly.  
   
 ```
@@ -67,7 +67,7 @@ int y = 200;
 var z = 200;
 ```
   
-Built-in function @as(type, value) performs an explicit type conversion
+Built-in function `@as(type, value)` performs an explicit type conversion
   
 ```
 const inferred_constant = @as(i32, 5);
@@ -82,9 +82,9 @@ var inferred_variable = @as(u32, 5000);
 `usize` and `isize` are given as unsigned and signed integers which are the same size as pointers.
 
 ```
-// pointer sized integers
-// @sizeOf(usize) == @sizeOf(byte*)
-// @sizeOf(isize) == @sizeOf(byte*)
+// pointer sized integer
+expext(@sizeOf(usize) == @sizeOf(byte*))!; // de-error operator ! means, catch(err) return err
+expect(@sizeOf(isize) == @sizeOf(byte*))!;
 ```
   
 Constants and variables must have a value. If no known value can be given, the `undefined` value may be used as long as a type annotation is provided.
@@ -121,11 +121,11 @@ const size_t n_length = sizeof(b); // 5
   
 ## Test blocks
   
-ZigC supports a testing framework. You can save this as 'mytest.zc' file, and run a test by using command `zigc test mytest.zc`.
+ZigC supports a testing framework. You can save this as `mytest.zigc` file, and run a test by using command `zigc test mytest.zigc`.
   
 Testing block has a "string literal" name.
   
-**mytest.zc**
+**mytest.zigc**
 ```
 import std.testing: expect;
 
@@ -177,7 +177,7 @@ test "slice" {
     
 Zero-terminated arrays or slices are typed as a guard sentinel `:0` like `T[_:0]`, `T[:0]`.
   
-"String literal" is typed as `const byte[:0]`.
+"String literal" is typed as `const byte[_:0]*` (constant pointer to a byte array, that ends with zero).
    
 ```
 test "string" {
@@ -854,7 +854,7 @@ test "@Type" {
 }
 ```
   
-* Note that ZigC provides arbitrary bit-width ints like `i31` or `u9`, from zero-bit `i0` upto 65535-bit `i65535`.
+* Note that ZigC provides arbitrary bit-width ints like `i31` or `u9`, from 1-bit `i1` upto 65535-bit `i65535`.
   
 Returning a `struct` type is how you make generic data structures in ZigC. The usage of `@This()` is required here, which gets the type of the innermost struct, union, or enum. Here `std.mem.eql()` is also used which compares two slices.
   
