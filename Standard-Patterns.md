@@ -55,12 +55,13 @@ test "allocation" {
   
 The `std.heap.FixedBufferAllocator` is an allocator that allocates memory into a fixed buffer, and does not make any heap allocations. This is useful when heap usage is not wanted, for example when writing a kernel. It may also be considered for performance reasons. It will give you the error OutOfMemory if it has run out of bytes.
   
+```
 test "fixed buffer allocator" {
     u8[1000] buffer = undefined;
     std.heap.FixedBufferAllocator fba = std.heap.FixedBufferAllocator.init(&buffer);
     const allocator = fba.allocator();
 
-    const memory = try allocator.alloc(u8, 100);
+    const memory = allocator.alloc(u8, 100)!;
     defer allocator.free(memory);
 
     expect(memory.len == 100)!;
