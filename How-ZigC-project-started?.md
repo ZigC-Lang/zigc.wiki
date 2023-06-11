@@ -100,7 +100,7 @@ If Zig is not targetting a niche of subculture, it needs to remove unnecessary w
 Here's how we can correct Zig's flaws peacefully.
   
 * Define a more C like syntax, preserving the semantics of Zig language, call it the ZigC language. 
-* ZigC's semantic behavior is exactly same as Zig, so all the existing Zig codes and libraries could be shared with no change.
+* ZigC's semantic behavior is same as Zig, so all the existing Zig codes and libraries could be shared with no change.
 * Add a ZigC parser up to AST tree, sharing all the compiler backend. Zig compiler is already multilingual. Adding a new one will not cause any problem.
 * ZigC shall inherit all the tools with Zig.
 * Add a ZigC Language Server, something like zls.
@@ -128,7 +128,7 @@ Errorables and nullables are completely similar and we can treat them that way.
 | --- | --- | --- |
 | `int x = b?;` | nullable, de-nulling assignment | `int x = b?;` unwrapping |
 | `int x = b!; | errorable, de-erroring assignment | `int x = try b;` |
-| `b?; // b catch(null) unreachable;` | shorthand | `b?; // b orelse unreachable;` |
+| `b?; // b catch(null) @paniv("unreachable");` | shorthand | `b?; // b orelse unreachable;` |
 | `b!; // b catch(err) return err;` | shorthand | `try b; // b catch(err) return err;` |
 | `if (nullable 'nonnull) { } catch(null) { }` | nonnull test and quote nonnull |  `if (nullable) \|nonnull\| { } else { }` // capture |
 | ` if (errorable 'nonerror) { } catch(err) { }` | nonerror test and quote nonerror | `if (errorable) \|nonerror\| { } catch(err) { }` // capture |
@@ -268,7 +268,7 @@ expect(struct_literal.2 == 'a')!;
 switch (func_call()) {
      case 1...9: { a = 3; c = 4; }; // single block or single statement/expression is allowed per each case
      case 0,10,12 'x: print(x)!; // x is the quoted case value
-     case 999: unreachable; // semicolon, not comma 
+     case 999: @panic("unreachable"); // semicolon, not comma 
      default: return 10; // not else, Andrew!
 }
 
@@ -282,8 +282,8 @@ if (a == 2 || (a == 4 && false)) { // good old || and &&, not and/or
 
 if (1)  { } // syntax error, 1 is not boolean
 
-const Derp = anytype {}; // instead of opaque
-const Wat = anytype {}; // instead of opaque
+const Derp = struct(anytype) {}; // instead of opaque
+const Wat = struct(anytype) {}; // instead of opaque
 extern void bar(Derp* d); // good old void*, type named as Derk*
 void foo(Wat* w) callconv(.C) {
      bar(w); // type error, different void*
@@ -296,7 +296,7 @@ resume ptr;
   
 ## Why new ZigC syntax?
   
-Zig's syntax is not that simple. It could seem bizzare to a C/C++/Java programmer's eye. It has many modern concepts, with extended syntax, and there found a lot of strange twicks in syntax, which may propel new commers at the first sight.
+Zig's syntax is not that simple. It could seem bizzare to a C/C++/Java programmer's eye. There found a lot of strange twicks in syntax, which may propel new commers at the first sight.
   
 To become a sucessful language for the next generation programming, Zig needs to embrace wider range of people. To do so, we need to make the language to be least surprizing, and as comfortable as possible. 
   
