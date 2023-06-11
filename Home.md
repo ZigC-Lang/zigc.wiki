@@ -50,7 +50,7 @@ In result, ZigC is easier than C++/Rust, faster than Go/Java, safer than C/C++, 
 * `!` de-error operator, not misleading `try ...`.
 * `catch (null)`, instead of `orelse`.
 * Remove meaningless `i0, u0`, use `void` if necessary.
-* Remove meaningless `noreturn`, use `void` instead.
-* Remove duplicate `unreachable`, use `@panic()` instead.
+* Remove meaningless `noreturn`, use `void` or `anytype` instead.
+* Remove duplicate `unreachable`, use `@panic("unreachable")` instead.
 * Remove `opaque, anyopaque`, use `struct(anytype)` instead.
 * Variadic args for `print(), bufPrint()` in `std` library.
