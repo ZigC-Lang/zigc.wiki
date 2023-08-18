@@ -1,4 +1,6 @@
-# Possible succinct Syntax
+# Smart Pointers (in C)
+
+## Possible succinct Syntax
 
 ```c
 byte x = 3;
@@ -12,13 +14,13 @@ byte% pb = &x; b = *pb; // (?)
 byte^ pb = &x; b = *pb; // (?)
 ```
   
-# Reference Implementation
+## Reference Implementation
   
-## Smart Pointers in C
+### Smart Pointers in C
 
 * https://github.com/psevon/exceptions-and-raii-in-c.git
 * https://snai.pe/posts/c-smart-pointers (blog)
 
-## Hans Boehm's GC in C
+### Hans Boehm's GC in C
 
 * https://www.hboehm.info/gc
