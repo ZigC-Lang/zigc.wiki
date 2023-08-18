@@ -3,9 +3,9 @@
 ```c
 byte x = 3;
 byte b = undefined;
-byte* pb = &x; b = *pb; // box/unique, auto free() at block-end
-byte# pb = &x; b = *pb; // rc/shared, reference --count at block-end, auto free() at ref_count==0
-byte@ pb = &x; b = *pb; // weak
+byte* p = &x; b = *p; // Box<>/unique_ptr<>, auto free() at block-end
+byte# ps = &x; b = *ps; // Rc<>/shared_ptr<>, reference --count at block-end, auto free() at ref_count==0
+byte@ pw = ps; b = *ps; // weak_ptr<>, referring shared_ptr<>, no reference count, temporal ptr or evading cyclic reference 
 byte& rb = x; b = rb; // reference
 byte$ pb = &x; b = *pb; // (?)
 byte% pb = &x; b = *pb; // (?)
