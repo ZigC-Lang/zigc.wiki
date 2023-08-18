@@ -1,0 +1,24 @@
+# Possible succinct Syntax
+
+```c
+byte x = 3;
+byte b = undefined;
+byte* pb = &x; b = *pb; // box/unique, auto free() at block-end
+byte# pb = &x; b = *pb; // rc/shared, reference --count at block-end, auto free() at ref_count==0
+byte@ pb = &x; b = *pb; // weak
+byte& rb = x; b = rb; // reference
+byte$ pb = &x; b = *pb; // (?)
+byte% pb = &x; b = *pb; // (?)
+byte^ pb = &x; b = *pb; // (?)
+```
+  
+# Reference Implementation
+  
+## Smart Pointers in C
+
+* https://github.com/psevon/exceptions-and-raii-in-c.git
+* https://snai.pe/posts/c-smart-pointers (blog)
+
+## Hans Boehm's GC in C
+
+* https://www.hboehm.info/gc
